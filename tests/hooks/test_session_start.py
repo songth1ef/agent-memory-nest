@@ -150,6 +150,8 @@ class SessionStartTests(unittest.TestCase):
         for rel in ("queen/strategy.md", "shared/memory.md", "agents/h1/a1/memory.md"):
             self.assertNotIn(rel, hot)
         self.assertNotIn("lead with the conclusion", out)
+        self.assertNotIn("other agents", hot)
+        self.assertIn("including other agents under agents/", out.split("=== READ-ON-DEMAND", 1)[1])
 
     def test_missing_summaries_do_not_load_legacy_history(self):
         (self.repo / "shared/resident.md").unlink()
