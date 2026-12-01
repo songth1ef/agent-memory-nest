@@ -107,6 +107,7 @@ if [ ! -f shared/resident.md ]; then
 fi
 
 printf '\n=== READ-ON-DEMAND (search relevant sections, do not load all) ===\n'
+printf -- '- Search the entire nest at %s/ for task-relevant records, including other agents under agents/.\n' "$AGENT_NEST_PATH_NATIVE"
 manifest_line "queen/strategy.md"
 manifest_line "shared/memory.md"
 manifest_line "agents/$HOST_ID/$AGENT_ID/memory.md"

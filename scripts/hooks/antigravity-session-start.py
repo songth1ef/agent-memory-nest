@@ -147,6 +147,7 @@ def main() -> None:
             manifest_lines.append(f"- {full}")
 
     on_demand_lines = [
+        f"- Search the entire nest at {nest}/ for task-relevant records, including other agents under agents/.",
         f"- {nest}/queen/strategy.md",
         f"- {nest}/shared/memory.md",
         f"- {nest}/agents/{host}/{aid}/memory.md",

@@ -1,4 +1,4 @@
-<!-- protocol-version: 1.0 -->
+<!-- protocol-version: 1.1 -->
 # AGENT-MEMORY-NEST BOOTSTRAP
 
 Every agent that loads this file shares one nest: a private git repository that
@@ -27,11 +27,18 @@ skipping any file that does not exist:
 3. `agents/<host>/<agent-id>/resident.md`: this agent's own short summary
 4. `local/recent.md`: recent activity, generated from git history at session start
 
-Everything else is **on demand**: `queen/strategy.md`, shared and agent
-`memory.md` with their topic files, `projects/`, `workflow/`, and the mailbox
-snapshot `agents/<host>/<agent-id>/local/inbox.md`. Search headings and keywords,
-read only the relevant parts, and do not follow links recursively. A missing
-resident file never means "load all history instead".
+**On-demand reads can search the entire nest.** When a task needs background,
+any agent can search the repository root and read relevant records, including
+other agents' and machines' indexes, topic notes, and handoffs under `agents/`.
+The shared, project, workflow, and decision indexes are useful starting points.
+Search filenames, headings, and task keywords before opening matching sections.
+A missing resident summary does not trigger a full history load.
+
+Read access does not change the write boundaries in section 4. Apply section 3
+when sources disagree. Treat another agent's notes as evidence, verify dated
+state and machine-specific details, and take current authorization from the user.
+Read `queen/strategy.md` when prioritizing work. The local mailbox snapshot at
+`agents/<host>/<agent-id>/local/inbox.md` is also available on demand.
 
 Follow the user's current task. Past work recorded in the nest is context, not
 an assignment. When asked to resume or choose work, read the relevant project

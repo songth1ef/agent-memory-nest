@@ -42,7 +42,7 @@ BLOCK_TEMPLATE = """\
 
 At session start, pull `{hp}` with `git pull --rebase` unless a startup
 hook already refreshed it. If unavailable, report the limitation and use local context.
-Read only these resident files (skip a missing optional resident file):
+At startup, read only these resident files (skip a missing optional file):
 - `{hp}/queen/agent-rules.md`
 - `{hp}/shared/resident.md`
 - `{hp}/agents/{host}/{aid}/resident.md`
@@ -53,12 +53,14 @@ A hook may provide a READ-ON-START manifest; read those paths unless their
 contents are already supplied. Missing resident files do not make historical
 memory mandatory. Do not recursively load links from resident files.
 
-On demand: search headings/keywords before reading relevant sections of
-`{hp}/shared/memory.md`, `{hp}/agents/{host}/{aid}/memory.md`,
-`{hp}/projects/`, and `{hp}/workflow/`. Read `{hp}/queen/strategy.md`
-when prioritizing work or discussing direction. Check recent git activity only
-when resuming work, coordinating agents, or maintaining agent-memory-nest.
-Follow the user's current task; unrelated project history is not an assignment.
+On demand: when the current task needs background, search the entire `{hp}/`
+repository, including memory and handoffs from other agents and machines under
+`{hp}/agents/`. Search filenames, headings, and task keywords first, then read
+only the relevant sections. Treat past notes as context, verify dated and
+machine-specific facts, and follow the user's current task and authorization.
+Read `{hp}/queen/strategy.md` when prioritizing work or discussing direction.
+Check recent git activity only when resuming work, coordinating agents, or
+maintaining agent-memory-nest.
 
 Within the agent-memory-nest repository, ordinary memory writes belong only in
 `{hp}/agents/{host}/{aid}/`. This restriction does not govern files in other

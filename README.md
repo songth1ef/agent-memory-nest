@@ -135,7 +135,7 @@ A default session start reads about **1/50** of what full loading would, and the
 
 **Several machines, one project.** You start a feature on your desktop, continue on your laptop in the evening, and let an agent on a cloud server run the long test suite overnight. Each one reads the same project state and the same decisions, and each writes back what it did.
 
-**Switching tools.** You move from Claude Code to Codex for a task. Codex starts with your rules, your preferences and the project's history already loaded, because they live in the nest, not in Claude.
+**Switching tools.** You move from Claude Code to Codex for a task. Codex starts with the resident layer and can search the entire nest for relevant project history, including notes left by Claude Code. Each agent writes ordinary memory only to its own folder.
 
 **Losing an account or a tool.** A subscription lapses, an account is banned, or a tool shuts down. Your memory was never stored only there, so the next agent you install carries on from where the last one stopped.
 

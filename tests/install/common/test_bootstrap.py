@@ -123,6 +123,9 @@ Execution requirements:
             self.assertNotIn("Global Startup Protocol", updated)
             self.assertIn("agent-memory-nest Startup Protocol", updated)
             self.assertIn("/root/github/my-nest/AGENTS.md", updated)
+            self.assertIn("search the entire `/root/github/my-nest/`", updated)
+            self.assertIn("other agents and machines", updated)
+            self.assertIn("ordinary memory writes belong only in\n`/root/github/my-nest/agents/cloud-vm/codex/`", updated)
         finally:
             target.unlink(missing_ok=True)
 
